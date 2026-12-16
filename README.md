@@ -1,1 +1,1 @@
-# MFG-3-ellipitic-construction
+# MFG-3-elliptic-construction
