@@ -38,36 +38,332 @@ et cette dépendance devient un sujet d'étude à part entière.
 
 \subsection{Definition of the construction}
 
-\begin{inprogress}
-To be written.
-\end{inprogress}
+The elliptic construction is defined by the following two rules
+(Document~0, Subsection~2.2). The centre~$O$ is the centre of the circle of
+radius~$1$ circumscribed about the triangle.
+\begin{itemize}
+\item The rule~$f$ is $f(Y,Z,O) = \tfrac12(Y+Z)$, the midpoint of~$[YZ]$;
+thus $A_0$, $B_0$, $C_0$ are the midpoints of the sides $[BC]$, $[CA]$, $[AB]$.
+\item The rule~$K$ is the following: $K_{O,f}(X;Y,Z)(\lambda)$ is the filled
+ellipse with foci $Y$ and~$Z$ whose boundary passes through
+$X' = O + \lambda(X - O)$. Its centre of symmetry is the midpoint $f(Y,Z,O)$
+of its foci.
+\end{itemize}
+Thus $K_A(\lambda)$ is the filled ellipse with foci $B$ and~$C$ whose boundary
+passes through~$A'$; likewise $K_B(\lambda)$ has foci $C$ and~$A$, and
+$K_C(\lambda)$ has foci $A$ and~$B$. For each vertex these ellipses are nested
+(Document~0, Subsection~2.2): they have the same foci, and their major axis
+increases strictly with~$\lambda$.
+
+We denote by $\mathcal{M}(T,\lambda)$ the functional $\mathcal{F}(T,\lambda)$
+of the elliptic construction, and by $\mathcal{M}_A$, $\mathcal{M}_B$,
+$\mathcal{M}_C$ its contributions $\mathcal{F}_A$, $\mathcal{F}_B$,
+$\mathcal{F}_C$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_elliptic_construction.pdf}{%
+  \includegraphics[width=0.55\textwidth]{fig_elliptic_construction.pdf}%
+}{%
+  \fbox{\parbox{0.55\textwidth}{\centering\small
+    Figure \texttt{fig\_elliptic\_construction.pdf} not yet generated.}}%
+}
+\caption{Elliptic construction for $\lambda = 1.4$. The shape $K_A(1)$ is the filled ellipse with foci $B$ and~$C$ whose boundary passes through~$A$, and $K_A(1.4)$ the one with the same foci whose boundary passes through~$A'$; their common centre is the midpoint~$A_0$ of~$[BC]$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_elliptic_construction.ipynb}{open in Colab}.}
+\label{fig:elliptic-construction}
+\end{figure}
+
 
 \subsection{Crowns and radial areas}
 
-\begin{inprogress}
-To be written.
-\end{inprogress}
+In this subsection, $O$ is taken as the origin, so that
+$\lvert A \rvert = \lvert B \rvert = \lvert C \rvert = 1$ and $A' = \lambda A$.
+
+\paragraph{Distances.}
+The angle $\widehat{AOB}$ between the half-lines $[OA)$ and $[OB)$ equals $2C$
+if $C \le \pi/2$, and $2\pi - 2C$ if $C \ge \pi/2$, by the inscribed angle
+theorem; in both cases $\langle A, B\rangle = \cos 2C$. Likewise
+$\langle A, C\rangle = \cos 2B$. Thus
+\[
+A'B^2 = \lvert \lambda A - B \rvert^2 = \lambda^2 + 1 - 2\lambda\cos 2C,
+\qquad
+A'C^2 = \lambda^2 + 1 - 2\lambda\cos 2B .
+\]
+The law of sines, with a circumscribed circle of radius~$1$, gives
+$BC = 2\sin A$, $CA = 2\sin B$ and $AB = 2\sin C$.
+
+\paragraph{The ellipse $K_A(\lambda)$.}
+Its foci $B$ and~$C$ are at distance $BC = 2\sin A$; its focal half-distance
+is therefore $c_A = \sin A$. Its boundary passes through~$A'$; its semi-major
+axis is therefore
+\[
+a_A(\lambda) = \tfrac12\bigl(A'B + A'C\bigr)
+= \tfrac12\Bigl(\sqrt{\lambda^2 + 1 - 2\lambda\cos 2C}
++ \sqrt{\lambda^2 + 1 - 2\lambda\cos 2B}\Bigr),
+\]
+its semi-minor axis is $b_A(\lambda) = \sqrt{a_A(\lambda)^2 - \sin^2 A}$, and
+its area is
+\[
+E_A(\lambda) = \operatorname{Area}\bigl(K_A(\lambda)\bigr)
+= \pi\, a_A(\lambda)\, b_A(\lambda).
+\]
+For a non-degenerate triangle, $A'$ is not on the segment~$[BC]$, so
+$a_A(\lambda) > \sin A$ and $b_A(\lambda) > 0$.
+
+\paragraph{The ellipse $K_A(1)$.}
+For $\lambda = 1$, $a_A(1) = \tfrac12(AB + AC) = \sin B + \sin C$. Since
+$\sin B + \sin C = 2\cos\frac{A}{2}\cos\frac{B - C}{2}$ and
+$\sin A = 2\sin\frac{A}{2}\cos\frac{A}{2}$,
+\[
+b_A(1)^2 = (\sin B + \sin C)^2 - \sin^2 A
+= 4\cos^2\tfrac{A}{2}\Bigl(\cos^2\tfrac{B - C}{2} - \sin^2\tfrac{A}{2}\Bigr).
+\]
+The identity $\cos^2 x - \sin^2 y = \cos(x + y)\cos(x - y)$, with
+$x = (B - C)/2$ and $y = A/2$, gives
+$\cos\bigl(\frac{\pi}{2} - C\bigr)\cos\bigl(B - \frac{\pi}{2}\bigr) = \sin C \sin B$,
+since $A + B + C = \pi$. Thus
+\[
+b_A(1) = 2\cos\tfrac{A}{2}\sqrt{\sin B \sin C},
+\qquad
+E_A(1) = 4\pi\cos^2\tfrac{A}{2}\,\cos\tfrac{B - C}{2}\,\sqrt{\sin B \sin C}.
+\]
+
+\paragraph{Crowns.}
+The crown at the vertex~$A$ has area
+\[
+\mathcal{C}_A(\lambda) = E_A(\lambda) - E_A(1).
+\]
+The crowns $\mathcal{C}_B(\lambda) = E_B(\lambda) - E_B(1)$ and
+$\mathcal{C}_C(\lambda) = E_C(\lambda) - E_C(1)$ follow by the circular
+permutation $A \to B \to C \to A$: for instance
+$a_B(\lambda) = \frac12\bigl(\sqrt{\lambda^2 + 1 - 2\lambda\cos 2A}
++ \sqrt{\lambda^2 + 1 - 2\lambda\cos 2C}\bigr)$ and $c_B = \sin B$. Each
+crown~$\mathcal{C}_A$ is symmetric in $B$ and~$C$, since $K_A(\lambda)$
+depends only on its two foci and on~$A'$.
+
+\paragraph{Radial areas.}
+The radial area depends only on the centre~$O$, not on the shapes: the
+triangle $AA'C$ has base $AA' = \lambda - 1$ on the line~$(OA)$, and height
+the distance from~$C$ to this line, $\bigl|\sin\widehat{AOC}\bigr| = \lvert\sin 2B\rvert$.
+Thus, as for the circular construction (Document~2),
+\[
+\mathcal{A}_A(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\lvert \sin 2B \rvert, \qquad
+\mathcal{A}_B(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\lvert \sin 2C \rvert, \qquad
+\mathcal{A}_C(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\lvert \sin 2A \rvert .
+\]
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_elliptic_crown_radial.pdf}{%
+  \includegraphics[width=0.55\textwidth]{fig_elliptic_crown_radial.pdf}%
+}{%
+  \fbox{\parbox{0.55\textwidth}{\centering\small
+    Figure \texttt{fig\_elliptic\_crown\_radial.pdf} not yet generated.}}%
+}
+\caption{The same configuration as in Figure~\ref{fig:elliptic-construction}, with the crown $\mathcal{C}_A(1.4)$ and the triangle $AA'C$, of area $\mathcal{A}_A(1.4)$, highlighted. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_elliptic_crown_radial.ipynb}{open in Colab}.}
+\label{fig:elliptic-crown-radial}
+\end{figure}
+
 
 \subsection{The functional}
 
-\begin{inprogress}
-To be written.
-\end{inprogress}
+Let $\lambda > 1$. By the previous subsection,
+\[
+\mathcal{M}_A(T,\lambda)
+= \frac{\mathcal{A}_A(\lambda)}{\mathcal{C}_A(\lambda)}
+= \frac{(\lambda - 1)\,\lvert \sin 2B \rvert}{2\,\bigl(E_A(\lambda) - E_A(1)\bigr)} ,
+\]
+and, by circular permutation,
+\[
+\boxed{\;
+\mathcal{M}(T,\lambda)
+= \frac{\lambda - 1}{2}\left(
+\frac{\lvert \sin 2B \rvert}{E_A(\lambda) - E_A(1)}
++ \frac{\lvert \sin 2C \rvert}{E_B(\lambda) - E_B(1)}
++ \frac{\lvert \sin 2A \rvert}{E_C(\lambda) - E_C(1)}
+\right)
+\;}
+\]
+with $E_A(\lambda) = \pi\, a_A(\lambda)\sqrt{a_A(\lambda)^2 - \sin^2 A}$ and
+the expressions of the previous subsection. Unlike the circular case, the
+three crowns are in general different, and the parameter~$\lambda$ does not
+separate from the triangle (Subsection~2.2).
+
+\paragraph{The equilateral triangle.}
+For $A = B = C = \pi/3$, $\cos 2A = -\tfrac12$, so
+$a_A(\lambda) = \sqrt{\lambda^2 + \lambda + 1}$, $c_A = \sqrt3/2$ and
+$b_A(\lambda) = \sqrt{\lambda^2 + \lambda + \tfrac14} = \lambda + \tfrac12$.
+Thus $E_A(\lambda) = \pi\bigl(\lambda + \frac12\bigr)\sqrt{\lambda^2 + \lambda + 1}$,
+$E_A(1) = 3\sqrt3\,\pi/2$, and the three contributions are equal:
+\[
+\mathcal{M}(T_{\mathrm{eq}},\lambda)
+= \frac{3\sqrt3\,(\lambda - 1)}
+       {4\pi\Bigl(\bigl(\lambda + \frac12\bigr)\sqrt{\lambda^2 + \lambda + 1} - \frac{3\sqrt3}{2}\Bigr)} ,
+\]
+where $T_{\mathrm{eq}}$ denotes the equilateral triangle. For instance,
+$\mathcal{M}(T_{\mathrm{eq}}, 2) \approx 0.1030$.
+
+Figure~\ref{fig:M-3d-chambers} shows the graph of~$\mathcal{M}$ on the study
+domain for $\lambda = 2$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_3d_chambers.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_M_3d_chambers.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_M\_3d\_chambers.pdf} not yet generated.}}%
+}
+\caption{Graph of $\mathcal{M}(\cdot, 2)$ on the study domain $A \ge B \ge C$, $A \ge C \ge B$, in the coordinates $(A,B)$. Above the acute triangles the surface is blue, above the obtuse triangles it is orange; in the base plane, the right triangles $A = \pi/2$ lie on the dark red line. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_3d_chambers.ipynb}{open in Colab}.}
+\label{fig:M-3d-chambers}
+\end{figure}
 
 
 \section{Study of the functional}
 
 \subsection{Symmetries and study domain}
 
-\begin{inprogress}
-To be written.
-\end{inprogress}
+By Document~0, $\mathcal{M}$ is invariant under a circular permutation of the
+names of the vertices, like the functional of any construction. It is not
+invariant under the exchange of two vertices. Denote by $\mathcal{C}_A$,
+$\mathcal{C}_B$, $\mathcal{C}_C$ the crowns of the triangle $(A,B,C)$; each
+depends only on the angle at the vertex and on the pair of the other two
+angles. The triangle whose vertices are named in the order $(A, C, B)$ has
+the same crowns, but each radial area involves the next vertex in the new
+order:
+\begin{align*}
+\mathcal{M}(A,B,C) &= \frac{\lambda - 1}{2}\left(
+\frac{\lvert \sin 2B \rvert}{\mathcal{C}_A} + \frac{\lvert \sin 2C \rvert}{\mathcal{C}_B}
++ \frac{\lvert \sin 2A \rvert}{\mathcal{C}_C}\right), \\
+\mathcal{M}(A,C,B) &= \frac{\lambda - 1}{2}\left(
+\frac{\lvert \sin 2C \rvert}{\mathcal{C}_A} + \frac{\lvert \sin 2A \rvert}{\mathcal{C}_B}
++ \frac{\lvert \sin 2B \rvert}{\mathcal{C}_C}\right).
+\end{align*}
+These two values differ in general: for $\lambda = 2$,
+$\mathcal{M}(100^\circ, 50^\circ, 30^\circ) \approx 0.11265$ and
+$\mathcal{M}(100^\circ, 30^\circ, 50^\circ) \approx 0.10558$. With the
+notation of the paragraph ``Order of traversal'' of Document~0,
+$\mathcal{M}_-(A,B,C) = \mathcal{M}(A,C,B)$, and
+\[
+\mathcal{M}_{\mathrm{s}} = \frac{\lambda - 1}{4}\left(
+\frac{\lvert \sin 2B \rvert + \lvert \sin 2C \rvert}{\mathcal{C}_A}
++ \frac{\lvert \sin 2C \rvert + \lvert \sin 2A \rvert}{\mathcal{C}_B}
++ \frac{\lvert \sin 2A \rvert + \lvert \sin 2B \rvert}{\mathcal{C}_C}\right),
+\]
+\[
+\mathcal{M}_{\mathrm{a}} = \frac{\lambda - 1}{4}\left(
+\frac{\lvert \sin 2B \rvert - \lvert \sin 2C \rvert}{\mathcal{C}_A}
++ \frac{\lvert \sin 2C \rvert - \lvert \sin 2A \rvert}{\mathcal{C}_B}
++ \frac{\lvert \sin 2A \rvert - \lvert \sin 2B \rvert}{\mathcal{C}_C}\right).
+\]
+The antisymmetric functional~$\mathcal{M}_{\mathrm{a}}$ vanishes on isosceles
+triangles, and is not identically zero. The study domain is therefore that
+of Document~0, made of the two chambers $A \ge B \ge C$ and $A \ge C \ge B$,
+and neither of them can be deduced from the other: the graph of~$\mathcal{M}$
+is not symmetric with respect to the vertical plane containing the line
+$B = C$ (Figure~\ref{fig:M-3d-chambers}).
+
+\begin{qabox}{Does $\mathcal{M}$ distinguish an acute triangle from its obtuse counterpart?}
+Yes. The correspondence $\Phi(ABC) = HBC$ of Document~2 (Subsection~2.2),
+where $H$ is the orthocentre, preserves the functional of the circular
+construction, but not~$\mathcal{M}$: for $\lambda = 2$, the triangle
+$T = (145^\circ, 18^\circ, 17^\circ)$ has counterpart
+$\Phi(T) = (35^\circ, 73^\circ, 72^\circ)$, and
+$\mathcal{M}(T, 2) \approx 0.1953$ while
+$\mathcal{M}\bigl(\Phi(T), 2\bigr) \approx 0.0902$.
+\end{qabox}
 
 \subsection{Dependence on \texorpdfstring{$\lambda$}{lambda}}
 
-\begin{inprogress}
-To be written.
-\end{inprogress}
+\begin{enumerate}
+\item \emph{The parameter does not separate.} For two triangles $T$ and~$T'$,
+the ratio $\mathcal{M}(T,\lambda)/\mathcal{M}(T',\lambda)$ depends in general
+on~$\lambda$. For $T = (145^\circ, 18^\circ, 17^\circ)$, it is about $2.350$,
+$1.897$, $0.993$ and $0.822$ for $\lambda = 1.5$, $2$, $10$ and~$100$, with
+$T' = T_{\mathrm{eq}}$. The critical points, the maxima and the level curves
+of $T \mapsto \mathcal{M}(T,\lambda)$ therefore depend on~$\lambda$, and are
+studied at fixed~$\lambda$ in what follows.
+
+\item \emph{Limit at $\lambda = 1$.} For $\lambda = 1$, the crown and the
+radial area vanish. Since
+$\frac{d}{d\lambda}\sqrt{\lambda^2 + 1 - 2\lambda\cos 2C}$ equals
+$(1 - \cos 2C)/(2\sin C) = \sin C$ at $\lambda = 1$, we have
+$a_A'(1) = \frac12(\sin B + \sin C) = \frac12 a_A(1)$. With
+$b_A' = a_A a_A'/b_A$, it follows that
+$E_A'(1) = \pi a_A'(1)\bigl(a_A(1)^2 + b_A(1)^2\bigr)/b_A(1)$, hence
+\[
+\lim_{\lambda \to 1^+} \mathcal{M}_A(T,\lambda)
+= \frac{\lvert \sin 2B \rvert}{2E_A'(1)}
+= \frac{\lvert \sin 2B \rvert\, b_A(1)}{\pi\, a_A(1)\bigl(a_A(1)^2 + b_A(1)^2\bigr)} ,
+\]
+with $a_A(1) = \sin B + \sin C$ and $b_A(1) = 2\cos\frac{A}{2}\sqrt{\sin B \sin C}$,
+and likewise for $\mathcal{M}_B$ and~$\mathcal{M}_C$.
+
+\item \emph{Behaviour as $\lambda \to +\infty$.} We have
+$\sqrt{\lambda^2 + 1 - 2\lambda\cos 2C} = \lambda - \cos 2C + O(1/\lambda)$,
+so $a_A(\lambda) = \lambda + O(1)$, $b_A(\lambda) = \lambda + O(1)$ and
+$E_A(\lambda) = \pi\lambda^2 + O(\lambda)$. Thus
+$\mathcal{M}(T,\lambda) \to 0$, and
+\[
+\lim_{\lambda \to +\infty} \lambda\, \mathcal{M}(T,\lambda)
+= \frac{\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert}{2\pi} ,
+\]
+the same limit as for the circular construction (Document~4).
+
+\item \emph{Variation in~$\lambda$.} The contribution
+$\mathcal{M}_A = \frac12\lvert \sin 2B \rvert\,(\lambda - 1)/\bigl(E_A(\lambda) - E_A(1)\bigr)$
+is, up to a constant factor, the inverse of the slope of the chord of the
+graph of~$E_A$ between $1$ and~$\lambda$.
+
+\begin{proposition}
+If $(\sin B + \sin C)^2 \ge \frac32 \sin^2 A$ and $\sin 2B \neq 0$, the
+function $\lambda \mapsto \mathcal{M}_A(T,\lambda)$ is strictly decreasing on
+$\left]1, +\infty\right[$.
+\end{proposition}
+
+\begin{proof}
+We have $E_A = g \circ a_A$, with $g(a) = \pi a\sqrt{a^2 - c^2}$ and
+$c = \sin A$. For $a > c$,
+\[
+g'(a) = \pi\,\frac{2a^2 - c^2}{\sqrt{a^2 - c^2}} > 0,
+\qquad
+g''(a) = \pi\,\frac{a\,(2a^2 - 3c^2)}{(a^2 - c^2)^{3/2}} .
+\]
+The second derivative of $\lambda \mapsto \sqrt{\lambda^2 + 1 - 2\lambda\cos 2C}$
+is $\sin^2 2C/(\lambda^2 + 1 - 2\lambda\cos 2C)^{3/2} \ge 0$; since $B$
+and~$C$ are not both right angles, $a_A'' > 0$. The function~$a_A$ is
+therefore strictly convex, and increasing (Subsection~1.1), so that
+$a_A(\lambda)^2 \ge a_A(1)^2 = (\sin B + \sin C)^2 \ge \frac32 c^2$, and
+$g''\bigl(a_A(\lambda)\bigr) \ge 0$. Then
+$E_A'' = g''(a_A)\,a_A'^2 + g'(a_A)\,a_A'' > 0$: $E_A$ is strictly convex on
+$[1, +\infty[$, the slope $\bigl(E_A(\lambda) - E_A(1)\bigr)/(\lambda - 1)$ is
+strictly increasing, and $\mathcal{M}_A$ is strictly decreasing.
+\end{proof}
+
+If the condition holds at the three vertices, $\mathcal{M}(T,\cdot)$ is
+strictly decreasing; this is the case of the equilateral triangle, for which
+$(\sin B + \sin C)^2 = 3 \ge \frac98 = \frac32 \sin^2 A$. The condition does
+not hold at the vertex~$A$ when $A$ is close to~$\pi$. Numerically, on a grid
+of $400 \times 200$ triangles of the domain~$\mathcal{D}$ and for
+$\lambda \in \left]1, 100\right]$, $\mathcal{M}(T,\cdot)$ is strictly
+decreasing, except for triangles whose smallest angle is less
+than~$1.7^\circ$, for which it increases on an interval contained in
+$\left]1, 1.5\right]$. For instance, for
+$T = (90.42^\circ, 89.01^\circ, 0.57^\circ)$,
+$\mathcal{M}(T, 1.05) \approx 0.00274$ and
+$\mathcal{M}(T, 1.5) \approx 0.00335$.\editnote{Decrease in~$\lambda$: proved only under the condition of the proposition; the rest is numerical.}
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_lambda.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_M_lambda.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_M\_lambda.pdf} not yet generated.}}%
+}
+\caption{$\lambda\,\mathcal{M}(T,\lambda)$ as a function of~$\lambda$ (logarithmic scale), for the triangles $(60^\circ, 60^\circ, 60^\circ)$, $(80^\circ, 60^\circ, 40^\circ)$, $(100^\circ, 50^\circ, 30^\circ)$, $(145^\circ, 18^\circ, 17^\circ)$ and $(170^\circ, 5^\circ, 5^\circ)$. The dotted horizontal lines are the limits $\bigl(\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert\bigr)/(2\pi)$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_lambda.ipynb}{open in Colab}.}
+\label{fig:M-lambda}
+\end{figure}
 
 \begin{qabox}{What about the preservation of the order as~$\lambda$ varies?}
 For a given~$\lambda$, $\mathcal{M}(\cdot,\lambda)$ orders the triangles:
@@ -88,27 +384,274 @@ difference between the two curves.
 
 \subsection{Regularity}
 
-\begin{inprogress}
-To be written.
-\end{inprogress}
+In this subsection, $\lambda > 1$ is fixed and $\mathcal{M}$ is viewed as a
+function of the angles $(A,B)$ on the domain~$\mathcal{D}$, with
+$C = \pi - A - B$.
+
+\paragraph{Regularity away from right triangles.}
+For a non-degenerate triangle, the distances $A'B$ and $A'C$ are positive,
+and $a_A(\lambda) > \sin A$ (Subsection~1.2); $a_A(\lambda)$, $b_A(\lambda)$
+and $E_A(\lambda)$ are therefore functions of class~$C^\infty$ of the angles.
+So is $E_A(1) = 4\pi\cos^2\frac{A}{2}\cos\frac{B - C}{2}\sqrt{\sin B \sin C}$,
+since $\sin B \sin C > 0$, and the crown $E_A(\lambda) - E_A(1)$ is positive.
+As for the circular construction, only the absolute values
+$\lvert \sin 2A \rvert$, $\lvert \sin 2B \rvert$, $\lvert \sin 2C \rvert$
+prevent regularity: $\mathcal{M}$ is of class~$C^\infty$ in the interior
+of~$\mathcal{D}$ minus the three lines $A = \pi/2$, $B = \pi/2$ and
+$C = \pi/2$. In the study domain, only the line $A = \pi/2$ crosses the
+interior.
+
+\paragraph{The fold along right triangles.}
+Near an interior point of the line $A = \pi/2$, only the term
+$\frac12(\lambda - 1)\lvert \sin 2A \rvert/\mathcal{C}_C(\lambda)$ is not
+regular. At fixed~$B$, the derivative of $\lvert \sin 2A \rvert$ jumps from
+$-2$ to~$2$ at $A = \pi/2$; the left and right partial derivatives in~$A$
+therefore differ by
+\[
+\partial_A^+\mathcal{M} - \partial_A^-\mathcal{M} = \frac{2(\lambda - 1)}{\mathcal{C}_C(\lambda)} > 0,
+\]
+where $\mathcal{C}_C(\lambda)$ is the crown at the vertex~$C$ of the right
+triangle $(\pi/2, B, \pi/2 - B)$. For this triangle, $\cos 2A = -1$, so
+$a_C(\lambda) = \frac12\bigl(\lambda + 1 + \sqrt{\lambda^2 + 1 - 2\lambda\cos 2B}\bigr)$
+and $c_C = \sin C = \cos B$. The function is differentiable at no point of
+the line $A = \pi/2$, and the graph has a fold there
+(Figure~\ref{fig:M-fold}). Since the jump is positive, no point of the fold
+is a local maximum: at such a point one would need
+$\partial_A^-\mathcal{M} \ge 0 \ge \partial_A^+\mathcal{M}$.
+
+Unlike the circular case, the two derivatives do not always have opposite
+signs: for $\lambda = 2$, the right derivative is negative or zero for $B$
+between about $73^\circ$ and $89.4^\circ$ (numerically), and the right
+triangle is then not a local minimum of the restriction to the line
+$B = \text{constant}$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_fold.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_M_fold.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_M\_fold.pdf} not yet generated.}}%
+}
+\caption{Restrictions of $\mathcal{M}(\cdot, 2)$ to the lines $B = B_0$ of the study domain, for $B_0 = \pi/12$, $\pi/6$, $\pi/4$, $\pi/3$, as functions of~$A$. The dashed vertical line is $A = \pi/2$, where each curve has a corner. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_fold.ipynb}{open in Colab}.}
+\label{fig:M-fold}
+\end{figure}
+
+\paragraph{Continuity up to the boundary.}
+The areas $E_A(\lambda)$ and $E_A(1)$ are continuous functions of the
+positions of the vertices, also when two vertices coincide. On the boundary
+of the study domain, made of degenerate triangles, each crown has a positive
+limit (Subsection~2.4); $\mathcal{M}$ therefore extends by continuity to the
+closed study domain.
+
 
 \subsection{Particular sections}
 
-\begin{inprogress}
-To be written.
-\end{inprogress}
+The sections below are restrictions of $\mathcal{M}(\cdot,\lambda)$, for a
+fixed $\lambda > 1$, to segments of the study domain.
+
+\paragraph{The isosceles triangles $B = C$.}
+For $A \in [\pi/3, \pi]$ and $B = C = (\pi - A)/2$, we have
+$\cos 2B = \cos 2C = -\cos A$. At the vertex~$A$, both distances equal
+$\sqrt{\lambda^2 + 2\lambda\cos A + 1}$, and
+$b_A(\lambda)^2 = \lambda^2 + 2\lambda\cos A + 1 - \sin^2 A = (\lambda + \cos A)^2$.
+Thus
+\[
+E_A(\lambda) = \pi\,(\lambda + \cos A)\sqrt{\lambda^2 + 2\lambda\cos A + 1},
+\qquad
+E_A(1) = 4\pi\cos^3\tfrac{A}{2} .
+\]
+At the vertices $B$ and~$C$, the ellipses have the same focal half-distance
+$\sin B = \cos\frac{A}{2}$ and the same semi-major axis
+\[
+a_B(\lambda) = \tfrac12\Bigl(\sqrt{\lambda^2 + 2\lambda\cos A + 1}
++ \sqrt{\lambda^2 + 1 - 2\lambda\cos 2A}\Bigr),
+\qquad a_B(1) = \cos\tfrac{A}{2} + \sin A ,
+\]
+hence the same area
+$E_B(\lambda) = \pi a_B(\lambda)\sqrt{a_B(\lambda)^2 - \cos^2\frac{A}{2}}$.
+Since $\lvert \sin 2B \rvert = \lvert \sin 2C \rvert = \sin A$,
+\[
+\mathcal{M}\Bigl(A, \tfrac{\pi - A}{2}\Bigr)
+= \frac{\lambda - 1}{2}\left(
+\frac{\sin A}{E_A(\lambda) - E_A(1)}
++ \frac{\sin A + \lvert \sin 2A \rvert}{E_B(\lambda) - E_B(1)}\right).
+\]
+For $A = \pi/3$ this gives back the value of the equilateral triangle
+(Subsection~1.3), and as $A \to \pi$ the value tends to~$0$ (next
+paragraph). Figure~\ref{fig:M-isosceles} shows this section for several
+values of~$\lambda$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_isosceles.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_M_isosceles.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_M\_isosceles.pdf} not yet generated.}}%
+}
+\caption{Section of $\lambda\,\mathcal{M}$ along the isosceles triangles $B = C$, as a function of $A \in [\pi/3, \pi]$, for $\lambda = 1.5$, $2$, $5$ and~$20$. The dashed vertical line is $A = \pi/2$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_isosceles.ipynb}{open in Colab}.}
+\label{fig:M-isosceles}
+\end{figure}
+
+\paragraph{Behaviour at the boundary.}
+\begin{itemize}
+\item \emph{On the side $B = 0$.} The vertices $A$ and~$C$ then coincide at a
+point~$P$, and $A + C = \pi$, with $C \in \left]0, \pi/2\right]$ in the study
+domain. The radial area at the vertex~$A$ vanishes. At the vertex~$B$, the
+ellipse with foci $C$ and~$A$ is the disc of centre~$P$ whose boundary passes
+through~$B'$, of radius $\sqrt{\lambda^2 + 1 - 2\lambda\cos 2C}$; its crown is
+$\pi(\lambda - 1)(\lambda - 1 + 4\sin^2 C)$. At the vertex~$C$, the ellipse
+with foci $P$ and~$B$ passes through~$\lambda P$; its focal half-distance is
+$\sin C$, its semi-major axis
+$\alpha = \frac12\bigl(\lambda - 1 + \sqrt{\lambda^2 + 1 - 2\lambda\cos 2C}\bigr)$,
+and $K_C(1)$ is the segment~$[PB]$, of zero area; the ellipse at the
+vertex~$A$, with foci $B$ and~$P$ and passing through~$\lambda P$, is the
+same, and its crown is positive. Thus
+\[
+\mathcal{M} = \frac{\sin 2C}{2\pi\,(\lambda - 1 + 4\sin^2 C)}
++ \frac{(\lambda - 1)\sin 2C}{2\pi\,\alpha\sqrt{\alpha^2 - \sin^2 C}} .
+\]
+The value vanishes at the endpoints $C = 0$ and $C = \pi/2$ of the side.
+\item \emph{On the side $C = 0$.} The same computation, with $B$ in place
+of~$C$, gives the same expression as a function of $B \in \left]0, \pi/2\right]$.
+\item \emph{At the vertex $A = \pi$.} The three vertices coincide, and each
+ellipse is the disc of radius $\lambda - 1$ centred at this point: each crown
+tends to $\pi(\lambda - 1)^2$. With $u = \pi - A$, the sum of the radial
+areas is $\frac12(\lambda - 1)\bigl(4u + O(u^3)\bigr)$, so
+\[
+\mathcal{M} = \frac{2u}{\pi(\lambda - 1)} + o(u)
+\]
+in all directions.
+\end{itemize}
+Figure~\ref{fig:M-sides} shows the value on the side $B = 0$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_sides.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_M_sides.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_M\_sides.pdf} not yet generated.}}%
+}
+\caption{Value of $\lambda\,\mathcal{M}$ on the side $B = 0$ of the study domain, as a function of $C \in [0, \pi/2]$, for $\lambda = 1.5$, $2$, $5$ and~$20$; the side $C = 0$ gives the same curves as functions of~$B$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_sides.ipynb}{open in Colab}.}
+\label{fig:M-sides}
+\end{figure}
+
 
 \subsection{Critical points and local maxima}
 
-\begin{inprogress}
-To be written.
-\end{inprogress}
+By Subsection~2.3, $\mathcal{M}(\cdot,\lambda)$ is of class~$C^\infty$ in
+the interior of the study domain, on both sides of the fold $A = \pi/2$, and
+the fold contains no local maximum.
+
+\paragraph{The equilateral triangle.}
+\begin{proposition}
+For every $\lambda > 1$, the equilateral triangle is a critical point of
+$\mathcal{M}(\cdot,\lambda)$, and the Hessian matrix of~$\mathcal{M}$ at
+$(\pi/3, \pi/3)$, in the coordinates $(A,B)$, is of the form
+\[
+\mu(\lambda)\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}.
+\]
+\end{proposition}
+
+\begin{proof}
+The circular permutation of the names of the vertices reads
+$\sigma(A,B) = (B, \pi - A - B)$ in the coordinates $(A,B)$; it fixes the
+point $E = (\pi/3, \pi/3)$, and $\mathcal{M} \circ \sigma = \mathcal{M}$
+(Document~0). The point~$E$ is an acute triangle, where $\mathcal{M}$ is of
+class~$C^\infty$. The matrix of $\sigma$ is
+$J = \begin{pmatrix} 0 & 1 \\ -1 & -1 \end{pmatrix}$. Differentiating
+$\mathcal{M} \circ \sigma = \mathcal{M}$ at~$E$, the gradient~$g$ satisfies
+$J^{\mathsf T} g = g$; since $J^{\mathsf T} - I$ has determinant~$3$, $g = 0$.
+The Hessian $H = \begin{pmatrix} p & q \\ q & r \end{pmatrix}$ satisfies
+$J^{\mathsf T} H J = H$, and
+$J^{\mathsf T} H J = \begin{pmatrix} r & r - q \\ r - q & p - 2q + r \end{pmatrix}$;
+hence $p = r = 2q$.
+\end{proof}
+
+The form $\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ is positive definite:
+the equilateral triangle is a strict local maximum if $\mu(\lambda) < 0$.
+Along the isosceles triangles $A = \pi/3 + 2s$, $B = C = \pi/3 - s$, the
+second derivative at $s = 0$ equals $6\mu(\lambda)$, which gives
+$\mu(\lambda)$ from the expression of Subsection~2.4. The symbolic computation
+of this derivative gives an explicit but long expression in $\lambda$,
+$\sqrt{\lambda^2 + \lambda + 1}$ and $\sqrt3$, with
+\[
+\lim_{\lambda \to 1^+} \mu(\lambda) = -\frac{107}{686\,\pi} \approx -0.0496,
+\qquad
+\lim_{\lambda \to +\infty} \lambda\,\mu(\lambda) = -\frac{\sqrt3}{\pi} .
+\]
+Evaluated at $2000$ values of~$\lambda$ between $1$ and~$10^6$ (with
+$30$~significant digits), it is always negative: for instance
+$\mu(2) \approx -0.0666$.\editnote{Sign of $\mu(\lambda)$: checked numerically on the exact expression, not proved; the full expression could go into an appendix.}
+Numerically, the equilateral triangle is therefore a strict local maximum for
+every $\lambda > 1$.
+
+\paragraph{The other critical points (numerical study).}
+A search for the zeros of the gradient, starting from a grid of points of the
+study domain away from the fold, for $\lambda = 1.1$, $1.5$, $2$, $3$
+and~$10$, finds only two critical points: the equilateral triangle and an
+obtuse triangle $T^*(\lambda)$, both strict local maxima. The
+triangle~$T^*(\lambda)$ is not isosceles, and its value is larger than that
+of the equilateral triangle:
+
+\begin{center}
+\begin{tabular}{cccc}
+$\lambda$ & $T^*(\lambda)$ & $\mathcal{M}\bigl(T^*(\lambda),\lambda\bigr)$ & $\mathcal{M}(T_{\mathrm{eq}},\lambda)$ \\
+\hline
+$1.1$ & $(167.19^\circ,\ 5.61^\circ,\ 7.20^\circ)$ & $0.6056$ & $0.1322$ \\
+$1.5$ & $(153.12^\circ,\ 13.76^\circ,\ 13.12^\circ)$ & $0.2861$ & $0.1174$ \\
+$2$ & $(145.11^\circ,\ 18.28^\circ,\ 16.61^\circ)$ & $0.1953$ & $0.1030$ \\
+$3$ & $(137.36^\circ,\ 22.36^\circ,\ 20.28^\circ)$ & $0.1260$ & $0.0825$ \\
+$5$ & $(130.92^\circ,\ 25.46^\circ,\ 23.63^\circ)$ & $0.0763$ & $0.0590$ \\
+$10$ & $(125.72^\circ,\ 27.75^\circ,\ 26.53^\circ)$ & $0.0392$ & $0.0344$ \\
+$100$ & $(120.60^\circ,\ 29.78^\circ,\ 29.62^\circ)$ & $0.00411$ & $0.00405$
+\end{tabular}
+\end{center}
+
+The maximum of $\mathcal{M}(\cdot,\lambda)$ on the study domain is therefore
+attained at~$T^*(\lambda)$, for these values of~$\lambda$. As $\lambda$
+increases, $T^*(\lambda)$ approaches $(2\pi/3, \pi/6, \pi/6)$, one of the two
+maxima of the limit
+$\bigl(\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert\bigr)/(2\pi)$
+of $\lambda\,\mathcal{M}$ (Subsection~2.2), the other being the equilateral
+triangle; as $\lambda$ tends to~$1$, $T^*(\lambda)$ approaches the vertex
+$A = \pi$ of the domain (Figure~\ref{fig:M-maxima}).\editnote{Uniqueness of the two critical points away from the fold: only numerical, for a few values of~$\lambda$.}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_maxima.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_M_maxima.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_M\_maxima.pdf} not yet generated.}}%
+}
+\caption{Position of the obtuse maximum $T^*(\lambda)$ in the plane $(A,B)$, for $\lambda$ between $1.05$ and~$1000$, with the values $\lambda = 1.1$, $2$, $10$ and~$100$ marked. The black dots are the equilateral triangle and the triangle $(2\pi/3, \pi/6)$; the dashed line is the fold $A = \pi/2$, the dotted line that of the isosceles triangles $B = C$. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_maxima.ipynb}{open in Colab}.}
+\label{fig:M-maxima}
+\end{figure}
+
 
 \subsection{Level curves}
 
-\begin{inprogress}
-To be written.
-\end{inprogress}
+Unlike the circular case, the level curves of $\mathcal{M}(\cdot,\lambda)$
+depend on~$\lambda$ (Subsection~2.2), and we have no explicit equation for
+them. They are drawn numerically in Figure~\ref{fig:M-level-curves}, for
+several values of~$\lambda$. Since $\mathcal{M}_{\mathrm{a}}$ is not zero
+(Subsection~2.1), they are not symmetric with respect to the line of
+isosceles triangles $B = C$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_level_curves.pdf}{%
+  \includegraphics[width=\textwidth]{fig_M_level_curves.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_M\_level\_curves.pdf} not yet generated.}}%
+}
+\caption{Level curves of $\lambda\,\mathcal{M}(\cdot,\lambda)$ on the study domain, in the coordinates $(A,B)$, for $\lambda = 1.5$, $2$ and~$5$ (from left to right), computed on a grid. The dashed line is the fold $A = \pi/2$, the dotted line that of the isosceles triangles $B = C$; the black dots are the two local maxima. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_level_curves.ipynb}{open in Colab}.}
+\label{fig:M-level-curves}
+\end{figure}
 
 \printeditnotes
 

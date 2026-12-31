@@ -38,36 +38,332 @@ et cette dépendance devient un sujet d'étude à part entière.
 
 \subsection{Définition de la construction}
 
-\begin{inprogress}
-À rédiger.
-\end{inprogress}
+La construction elliptique est définie par les deux règles suivantes
+(document~0, sous-section~2.2). Le centre~$O$ est le centre du cercle de
+rayon~$1$ circonscrit au triangle.
+\begin{itemize}
+\item La règle~$f$ est $f(Y,Z,O) = \tfrac12(Y+Z)$, le milieu de~$[YZ]$~;
+ainsi $A_0$, $B_0$, $C_0$ sont les milieux des côtés $[BC]$, $[CA]$, $[AB]$.
+\item La règle~$K$ est la suivante~: $K_{O,f}(X;Y,Z)(\lambda)$ est l'ellipse
+pleine de foyers $Y$ et~$Z$ dont le bord passe par $X' = O + \lambda(X - O)$.
+Son centre de symétrie est le milieu $f(Y,Z,O)$ de ses foyers.
+\end{itemize}
+Ainsi $K_A(\lambda)$ est l'ellipse pleine de foyers $B$ et~$C$ dont le bord
+passe par~$A'$, et de même $K_B(\lambda)$ a pour foyers $C$ et~$A$, et
+$K_C(\lambda)$ a pour foyers $A$ et~$B$. Pour chaque sommet, ces ellipses sont
+emboîtées (document~0, sous-section~2.2)~: elles ont les mêmes foyers, et leur
+grand axe croît strictement avec~$\lambda$.
+
+On note $\mathcal{M}(T,\lambda)$ la fonctionnelle $\mathcal{F}(T,\lambda)$ de
+la construction elliptique, et $\mathcal{M}_A$, $\mathcal{M}_B$,
+$\mathcal{M}_C$ ses contributions $\mathcal{F}_A$, $\mathcal{F}_B$,
+$\mathcal{F}_C$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_elliptic_construction.pdf}{%
+  \includegraphics[width=0.55\textwidth]{fig_elliptic_construction.pdf}%
+}{%
+  \fbox{\parbox{0.55\textwidth}{\centering\small
+    Figure \texttt{fig\_elliptic\_construction.pdf} non encore générée.}}%
+}
+\caption{Construction elliptique pour $\lambda = 1{,}4$. La forme $K_A(1)$ est l'ellipse pleine de foyers $B$ et~$C$ dont le bord passe par~$A$, et $K_A(1{,}4)$ celle de mêmes foyers dont le bord passe par~$A'$~; leur centre commun est le milieu~$A_0$ de~$[BC]$. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_elliptic_construction.ipynb}{ouvrir dans Colab}.}
+\label{fig:elliptic-construction}
+\end{figure}
+
 
 \subsection{Couronnes et aires radiales}
 
-\begin{inprogress}
-À rédiger.
-\end{inprogress}
+Dans cette sous-section, $O$ est pris pour origine, de sorte que
+$\lvert A \rvert = \lvert B \rvert = \lvert C \rvert = 1$ et $A' = \lambda A$.
+
+\paragraph{Distances.}
+L'angle $\widehat{AOB}$ entre les demi-droites $[OA)$ et $[OB)$ vaut $2C$ si
+$C \le \pi/2$, et $2\pi - 2C$ si $C \ge \pi/2$, d'après le théorème de
+l'angle inscrit~; dans les deux cas $\langle A, B\rangle = \cos 2C$. De même
+$\langle A, C\rangle = \cos 2B$. Ainsi
+\[
+A'B^2 = \lvert \lambda A - B \rvert^2 = \lambda^2 + 1 - 2\lambda\cos 2C,
+\qquad
+A'C^2 = \lambda^2 + 1 - 2\lambda\cos 2B .
+\]
+La loi des sinus, avec un cercle circonscrit de rayon~$1$, donne
+$BC = 2\sin A$, $CA = 2\sin B$ et $AB = 2\sin C$.
+
+\paragraph{L'ellipse $K_A(\lambda)$.}
+Ses foyers $B$ et~$C$ sont à la distance $BC = 2\sin A$~; sa demi-distance
+focale est donc $c_A = \sin A$. Son bord passe par~$A'$~; son demi-grand axe
+est donc
+\[
+a_A(\lambda) = \tfrac12\bigl(A'B + A'C\bigr)
+= \tfrac12\Bigl(\sqrt{\lambda^2 + 1 - 2\lambda\cos 2C}
++ \sqrt{\lambda^2 + 1 - 2\lambda\cos 2B}\Bigr),
+\]
+son demi-petit axe $b_A(\lambda) = \sqrt{a_A(\lambda)^2 - \sin^2 A}$, et son
+aire
+\[
+E_A(\lambda) = \operatorname{Aire}\bigl(K_A(\lambda)\bigr)
+= \pi\, a_A(\lambda)\, b_A(\lambda).
+\]
+Pour un triangle non dégénéré, $A'$ n'est pas sur le segment~$[BC]$, donc
+$a_A(\lambda) > \sin A$ et $b_A(\lambda) > 0$.
+
+\paragraph{L'ellipse $K_A(1)$.}
+Pour $\lambda = 1$, $a_A(1) = \tfrac12(AB + AC) = \sin B + \sin C$. Comme
+$\sin B + \sin C = 2\cos\frac{A}{2}\cos\frac{B - C}{2}$ et
+$\sin A = 2\sin\frac{A}{2}\cos\frac{A}{2}$,
+\[
+b_A(1)^2 = (\sin B + \sin C)^2 - \sin^2 A
+= 4\cos^2\tfrac{A}{2}\Bigl(\cos^2\tfrac{B - C}{2} - \sin^2\tfrac{A}{2}\Bigr).
+\]
+L'identité $\cos^2 x - \sin^2 y = \cos(x + y)\cos(x - y)$, avec
+$x = (B - C)/2$ et $y = A/2$, donne
+$\cos\bigl(\frac{\pi}{2} - C\bigr)\cos\bigl(B - \frac{\pi}{2}\bigr) = \sin C \sin B$,
+puisque $A + B + C = \pi$. Ainsi
+\[
+b_A(1) = 2\cos\tfrac{A}{2}\sqrt{\sin B \sin C},
+\qquad
+E_A(1) = 4\pi\cos^2\tfrac{A}{2}\,\cos\tfrac{B - C}{2}\,\sqrt{\sin B \sin C}.
+\]
+
+\paragraph{Couronnes.}
+La couronne au sommet~$A$ a pour aire
+\[
+\mathcal{C}_A(\lambda) = E_A(\lambda) - E_A(1).
+\]
+Les couronnes $\mathcal{C}_B(\lambda) = E_B(\lambda) - E_B(1)$ et
+$\mathcal{C}_C(\lambda) = E_C(\lambda) - E_C(1)$ s'en déduisent par la
+permutation circulaire $A \to B \to C \to A$~: par exemple
+$a_B(\lambda) = \frac12\bigl(\sqrt{\lambda^2 + 1 - 2\lambda\cos 2A}
++ \sqrt{\lambda^2 + 1 - 2\lambda\cos 2C}\bigr)$ et $c_B = \sin B$. Chaque
+couronne~$\mathcal{C}_A$ est symétrique en $B$ et~$C$, puisque $K_A(\lambda)$
+ne dépend que de ses deux foyers et de~$A'$.
+
+\paragraph{Aires radiales.}
+L'aire radiale ne dépend que du centre~$O$, et non des formes~: le triangle
+$AA'C$ a pour base $AA' = \lambda - 1$ sur la droite~$(OA)$, et pour hauteur
+la distance de~$C$ à cette droite, $\bigl|\sin\widehat{AOC}\bigr| = \lvert\sin 2B\rvert$.
+Ainsi, comme pour la construction circulaire (document~2),
+\[
+\mathcal{A}_A(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\lvert \sin 2B \rvert, \qquad
+\mathcal{A}_B(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\lvert \sin 2C \rvert, \qquad
+\mathcal{A}_C(\lambda) = \tfrac{1}{2}\,(\lambda - 1)\,\lvert \sin 2A \rvert .
+\]
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_elliptic_crown_radial.pdf}{%
+  \includegraphics[width=0.55\textwidth]{fig_elliptic_crown_radial.pdf}%
+}{%
+  \fbox{\parbox{0.55\textwidth}{\centering\small
+    Figure \texttt{fig\_elliptic\_crown\_radial.pdf} non encore générée.}}%
+}
+\caption{La même configuration qu'à la figure~\ref{fig:elliptic-construction}, avec la couronne $\mathcal{C}_A(1{,}4)$ et le triangle $AA'C$, d'aire $\mathcal{A}_A(1{,}4)$, mis en évidence. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_elliptic_crown_radial.ipynb}{ouvrir dans Colab}.}
+\label{fig:elliptic-crown-radial}
+\end{figure}
+
 
 \subsection{La fonctionnelle}
 
-\begin{inprogress}
-À rédiger.
-\end{inprogress}
+Soit $\lambda > 1$. D'après la sous-section précédente,
+\[
+\mathcal{M}_A(T,\lambda)
+= \frac{\mathcal{A}_A(\lambda)}{\mathcal{C}_A(\lambda)}
+= \frac{(\lambda - 1)\,\lvert \sin 2B \rvert}{2\,\bigl(E_A(\lambda) - E_A(1)\bigr)} ,
+\]
+et, par permutation circulaire,
+\[
+\boxed{\;
+\mathcal{M}(T,\lambda)
+= \frac{\lambda - 1}{2}\left(
+\frac{\lvert \sin 2B \rvert}{E_A(\lambda) - E_A(1)}
++ \frac{\lvert \sin 2C \rvert}{E_B(\lambda) - E_B(1)}
++ \frac{\lvert \sin 2A \rvert}{E_C(\lambda) - E_C(1)}
+\right)
+\;}
+\]
+avec $E_A(\lambda) = \pi\, a_A(\lambda)\sqrt{a_A(\lambda)^2 - \sin^2 A}$ et les
+expressions de la sous-section précédente. Contrairement au cas circulaire,
+les trois couronnes sont en général différentes, et le paramètre~$\lambda$ ne
+se sépare pas du triangle (sous-section~2.2).
+
+\paragraph{Le triangle équilatéral.}
+Pour $A = B = C = \pi/3$, $\cos 2A = -\tfrac12$, donc
+$a_A(\lambda) = \sqrt{\lambda^2 + \lambda + 1}$, $c_A = \sqrt3/2$ et
+$b_A(\lambda) = \sqrt{\lambda^2 + \lambda + \tfrac14} = \lambda + \tfrac12$.
+Ainsi $E_A(\lambda) = \pi\bigl(\lambda + \frac12\bigr)\sqrt{\lambda^2 + \lambda + 1}$,
+$E_A(1) = 3\sqrt3\,\pi/2$, et les trois contributions sont égales~:
+\[
+\mathcal{M}(T_{\mathrm{eq}},\lambda)
+= \frac{3\sqrt3\,(\lambda - 1)}
+       {4\pi\Bigl(\bigl(\lambda + \frac12\bigr)\sqrt{\lambda^2 + \lambda + 1} - \frac{3\sqrt3}{2}\Bigr)} ,
+\]
+où $T_{\mathrm{eq}}$ désigne le triangle équilatéral. Par exemple,
+$\mathcal{M}(T_{\mathrm{eq}}, 2) \approx 0{,}1030$.
+
+La figure~\ref{fig:M-3d-chambers} montre le graphe de $\mathcal{M}$ sur le
+domaine d'étude pour $\lambda = 2$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_3d_chambers.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_M_3d_chambers.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_M\_3d\_chambers.pdf} non encore générée.}}%
+}
+\caption{Graphe de $\mathcal{M}(\cdot, 2)$ sur le domaine d'étude $A \ge B \ge C$, $A \ge C \ge B$, en coordonnées $(A,B)$. Au-dessus des triangles aigus la surface est bleue, au-dessus des triangles obtus elle est orange~; dans le plan de base, les triangles rectangles $A = \pi/2$ sont sur la ligne rouge foncé. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_3d_chambers.ipynb}{ouvrir dans Colab}.}
+\label{fig:M-3d-chambers}
+\end{figure}
 
 
 \section{Étude de la fonctionnelle}
 
 \subsection{Symétries et domaine d'étude}
 
-\begin{inprogress}
-À rédiger.
-\end{inprogress}
+D'après le document~0, $\mathcal{M}$ est invariante par permutation
+circulaire des noms des sommets, comme toute fonctionnelle d'une construction.
+Elle ne l'est pas par l'échange de deux sommets. Notons
+$\mathcal{C}_A$, $\mathcal{C}_B$, $\mathcal{C}_C$ les couronnes du triangle
+$(A,B,C)$~; chacune ne dépend que de l'angle au sommet et de la paire des deux
+autres angles. Le triangle dont les sommets sont nommés dans l'ordre
+$(A, C, B)$ a les mêmes couronnes, mais chaque aire radiale y fait intervenir
+le sommet suivant dans le nouvel ordre~:
+\begin{align*}
+\mathcal{M}(A,B,C) &= \frac{\lambda - 1}{2}\left(
+\frac{\lvert \sin 2B \rvert}{\mathcal{C}_A} + \frac{\lvert \sin 2C \rvert}{\mathcal{C}_B}
++ \frac{\lvert \sin 2A \rvert}{\mathcal{C}_C}\right), \\
+\mathcal{M}(A,C,B) &= \frac{\lambda - 1}{2}\left(
+\frac{\lvert \sin 2C \rvert}{\mathcal{C}_A} + \frac{\lvert \sin 2A \rvert}{\mathcal{C}_B}
++ \frac{\lvert \sin 2B \rvert}{\mathcal{C}_C}\right).
+\end{align*}
+Ces deux valeurs diffèrent en général~: pour $\lambda = 2$,
+$\mathcal{M}(100^\circ, 50^\circ, 30^\circ) \approx 0{,}11265$ et
+$\mathcal{M}(100^\circ, 30^\circ, 50^\circ) \approx 0{,}10558$. Avec les
+notations du paragraphe «~Sens de parcours~» du document~0,
+$\mathcal{M}_-(A,B,C) = \mathcal{M}(A,C,B)$, et
+\[
+\mathcal{M}_{\mathrm{s}} = \frac{\lambda - 1}{4}\left(
+\frac{\lvert \sin 2B \rvert + \lvert \sin 2C \rvert}{\mathcal{C}_A}
++ \frac{\lvert \sin 2C \rvert + \lvert \sin 2A \rvert}{\mathcal{C}_B}
++ \frac{\lvert \sin 2A \rvert + \lvert \sin 2B \rvert}{\mathcal{C}_C}\right),
+\]
+\[
+\mathcal{M}_{\mathrm{a}} = \frac{\lambda - 1}{4}\left(
+\frac{\lvert \sin 2B \rvert - \lvert \sin 2C \rvert}{\mathcal{C}_A}
++ \frac{\lvert \sin 2C \rvert - \lvert \sin 2A \rvert}{\mathcal{C}_B}
++ \frac{\lvert \sin 2A \rvert - \lvert \sin 2B \rvert}{\mathcal{C}_C}\right).
+\]
+La fonctionnelle antisymétrique~$\mathcal{M}_{\mathrm{a}}$ s'annule sur les
+triangles isocèles, et n'est pas identiquement nulle. Le domaine d'étude est
+donc celui du document~0, formé des deux chambres $A \ge B \ge C$ et
+$A \ge C \ge B$, et aucune des deux ne se déduit de l'autre~: le graphe de
+$\mathcal{M}$ n'est pas symétrique par rapport au plan vertical qui contient
+la droite $B = C$ (figure~\ref{fig:M-3d-chambers}).
+
+\begin{qabox}{$\mathcal{M}$ distingue-t-elle un triangle aigu de son correspondant obtus~?}
+Oui. La correspondance $\Phi(ABC) = HBC$ du document~2 (sous-section~2.2),
+où $H$ est l'orthocentre, conserve la fonctionnelle de la construction
+circulaire, mais pas~$\mathcal{M}$~: pour $\lambda = 2$, le triangle
+$T = (145^\circ, 18^\circ, 17^\circ)$ a pour correspondant
+$\Phi(T) = (35^\circ, 73^\circ, 72^\circ)$, et
+$\mathcal{M}(T, 2) \approx 0{,}1953$ tandis que
+$\mathcal{M}\bigl(\Phi(T), 2\bigr) \approx 0{,}0902$.
+\end{qabox}
 
 \subsection{Dépendance en \texorpdfstring{$\lambda$}{lambda}}
 
-\begin{inprogress}
-À rédiger.
-\end{inprogress}
+\begin{enumerate}
+\item \emph{Le paramètre ne se sépare pas.} Pour deux triangles $T$ et~$T'$,
+le rapport $\mathcal{M}(T,\lambda)/\mathcal{M}(T',\lambda)$ dépend en général
+de~$\lambda$. Pour $T = (145^\circ, 18^\circ, 17^\circ)$, il vaut environ
+$2{,}350$, $1{,}897$, $0{,}993$ et $0{,}822$ pour $\lambda = 1{,}5$, $2$, $10$
+et~$100$, avec $T' = T_{\mathrm{eq}}$. Les points critiques, les maxima et
+les courbes de niveau de $T \mapsto \mathcal{M}(T,\lambda)$ dépendent donc
+de~$\lambda$, et sont étudiés à $\lambda$ fixé dans la suite.
+
+\item \emph{Limite en $\lambda = 1$.} Pour $\lambda = 1$, la couronne et
+l'aire radiale sont nulles. Comme
+$\frac{d}{d\lambda}\sqrt{\lambda^2 + 1 - 2\lambda\cos 2C}$ vaut
+$(1 - \cos 2C)/(2\sin C) = \sin C$ en $\lambda = 1$, on a
+$a_A'(1) = \frac12(\sin B + \sin C) = \frac12 a_A(1)$. Avec
+$b_A' = a_A a_A'/b_A$, il vient
+$E_A'(1) = \pi a_A'(1)\bigl(a_A(1)^2 + b_A(1)^2\bigr)/b_A(1)$, d'où
+\[
+\lim_{\lambda \to 1^+} \mathcal{M}_A(T,\lambda)
+= \frac{\lvert \sin 2B \rvert}{2E_A'(1)}
+= \frac{\lvert \sin 2B \rvert\, b_A(1)}{\pi\, a_A(1)\bigl(a_A(1)^2 + b_A(1)^2\bigr)} ,
+\]
+avec $a_A(1) = \sin B + \sin C$ et $b_A(1) = 2\cos\frac{A}{2}\sqrt{\sin B \sin C}$,
+et de même pour $\mathcal{M}_B$ et~$\mathcal{M}_C$.
+
+\item \emph{Comportement quand $\lambda \to +\infty$.} On a
+$\sqrt{\lambda^2 + 1 - 2\lambda\cos 2C} = \lambda - \cos 2C + O(1/\lambda)$,
+donc $a_A(\lambda) = \lambda + O(1)$, $b_A(\lambda) = \lambda + O(1)$ et
+$E_A(\lambda) = \pi\lambda^2 + O(\lambda)$. Ainsi
+$\mathcal{M}(T,\lambda) \to 0$, et
+\[
+\lim_{\lambda \to +\infty} \lambda\, \mathcal{M}(T,\lambda)
+= \frac{\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert}{2\pi} ,
+\]
+la même limite que pour la construction circulaire (document~4).
+
+\item \emph{Variation en~$\lambda$.} La contribution
+$\mathcal{M}_A = \frac12\lvert \sin 2B \rvert\,(\lambda - 1)/\bigl(E_A(\lambda) - E_A(1)\bigr)$
+est l'inverse de la pente de la corde du graphe de~$E_A$ entre $1$ et~$\lambda$,
+à un facteur constant près.
+
+\begin{proposition}
+Si $(\sin B + \sin C)^2 \ge \frac32 \sin^2 A$ et $\sin 2B \neq 0$, la
+fonction $\lambda \mapsto \mathcal{M}_A(T,\lambda)$ est strictement
+décroissante sur $\left]1, +\infty\right[$.
+\end{proposition}
+
+\begin{proof}
+On a $E_A = g \circ a_A$, avec $g(a) = \pi a\sqrt{a^2 - c^2}$ et
+$c = \sin A$. Pour $a > c$,
+\[
+g'(a) = \pi\,\frac{2a^2 - c^2}{\sqrt{a^2 - c^2}} > 0,
+\qquad
+g''(a) = \pi\,\frac{a\,(2a^2 - 3c^2)}{(a^2 - c^2)^{3/2}} .
+\]
+La dérivée seconde de $\lambda \mapsto \sqrt{\lambda^2 + 1 - 2\lambda\cos 2C}$
+vaut $\sin^2 2C/(\lambda^2 + 1 - 2\lambda\cos 2C)^{3/2} \ge 0$~; comme $B$
+et~$C$ ne sont pas tous deux droits, $a_A'' > 0$. La fonction~$a_A$ est donc
+strictement convexe, et croissante (sous-section~1.1), de sorte que
+$a_A(\lambda)^2 \ge a_A(1)^2 = (\sin B + \sin C)^2 \ge \frac32 c^2$, et
+$g''\bigl(a_A(\lambda)\bigr) \ge 0$. Alors
+$E_A'' = g''(a_A)\,a_A'^2 + g'(a_A)\,a_A'' > 0$~: $E_A$ est strictement
+convexe sur $[1, +\infty[$, la pente
+$\bigl(E_A(\lambda) - E_A(1)\bigr)/(\lambda - 1)$ est strictement croissante,
+et $\mathcal{M}_A$ est strictement décroissante.
+\end{proof}
+
+Si la condition est vérifiée aux trois sommets, $\mathcal{M}(T,\cdot)$ est
+strictement décroissante~; c'est le cas du triangle équilatéral, pour lequel
+$(\sin B + \sin C)^2 = 3 \ge \frac98 = \frac32 \sin^2 A$. La condition n'est
+pas vérifiée au sommet~$A$ quand $A$ est proche de~$\pi$. Numériquement, sur
+une grille de $400 \times 200$ triangles du domaine~$\mathcal{D}$ et pour
+$\lambda \in \left]1, 100\right]$, $\mathcal{M}(T,\cdot)$ est strictement
+décroissante, sauf pour des triangles dont le plus petit angle est
+inférieur à~$1{,}7^\circ$, pour lesquels elle croît sur un intervalle contenu
+dans $\left]1;\, 1{,}5\right]$. Par exemple, pour
+$T = (90{,}42^\circ, 89{,}01^\circ, 0{,}57^\circ)$,
+$\mathcal{M}(T, 1{,}05) \approx 0{,}00274$ et
+$\mathcal{M}(T, 1{,}5) \approx 0{,}00335$.\editnote{Décroissance en~$\lambda$~: démontrée seulement sous la condition de la proposition~; le reste est numérique.}
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_lambda.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_M_lambda.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_M\_lambda.pdf} non encore générée.}}%
+}
+\caption{$\lambda\,\mathcal{M}(T,\lambda)$ en fonction de~$\lambda$ (échelle logarithmique), pour les triangles $(60^\circ, 60^\circ, 60^\circ)$, $(80^\circ, 60^\circ, 40^\circ)$, $(100^\circ, 50^\circ, 30^\circ)$, $(145^\circ, 18^\circ, 17^\circ)$ et $(170^\circ, 5^\circ, 5^\circ)$. Les droites horizontales pointillées sont les limites $\bigl(\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert\bigr)/(2\pi)$. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_lambda.ipynb}{ouvrir dans Colab}.}
+\label{fig:M-lambda}
+\end{figure}
 
 \begin{qabox}{Et à propos de la conservation de l'ordre suivant~$\lambda$~?}
 Pour un~$\lambda$ donné, $\mathcal{M}(\cdot,\lambda)$ range les triangles~:
@@ -88,27 +384,274 @@ racines de la différence des deux courbes.
 
 \subsection{Régularité}
 
-\begin{inprogress}
-À rédiger.
-\end{inprogress}
+Dans cette sous-section, $\lambda > 1$ est fixé et $\mathcal{M}$ est vue comme
+une fonction des angles $(A,B)$ sur le domaine~$\mathcal{D}$, avec
+$C = \pi - A - B$.
+
+\paragraph{Régularité hors des triangles rectangles.}
+Pour un triangle non dégénéré, les distances $A'B$ et $A'C$ sont strictement
+positives, et $a_A(\lambda) > \sin A$ (sous-section~1.2)~; $a_A(\lambda)$,
+$b_A(\lambda)$ et $E_A(\lambda)$ sont donc des fonctions de classe~$C^\infty$
+des angles. Il en est de même de
+$E_A(1) = 4\pi\cos^2\frac{A}{2}\cos\frac{B - C}{2}\sqrt{\sin B \sin C}$,
+puisque $\sin B \sin C > 0$, et la couronne $E_A(\lambda) - E_A(1)$ est
+strictement positive. Comme pour la construction circulaire, seules les
+valeurs absolues $\lvert \sin 2A \rvert$, $\lvert \sin 2B \rvert$,
+$\lvert \sin 2C \rvert$ empêchent la régularité~: $\mathcal{M}$ est de
+classe~$C^\infty$ à l'intérieur de~$\mathcal{D}$ privé des trois droites
+$A = \pi/2$, $B = \pi/2$ et $C = \pi/2$. Dans le domaine d'étude, seule la
+droite $A = \pi/2$ en traverse l'intérieur.
+
+\paragraph{Le pli le long des triangles rectangles.}
+Au voisinage d'un point intérieur de la droite $A = \pi/2$, seul le terme
+$\frac12(\lambda - 1)\lvert \sin 2A \rvert/\mathcal{C}_C(\lambda)$ n'est pas
+régulier. À $B$ fixé, la dérivée de $\lvert \sin 2A \rvert$ passe de $-2$
+à~$2$ en $A = \pi/2$~; les dérivées partielles en~$A$ à gauche et à droite
+diffèrent donc de
+\[
+\partial_A^+\mathcal{M} - \partial_A^-\mathcal{M} = \frac{2(\lambda - 1)}{\mathcal{C}_C(\lambda)} > 0,
+\]
+où $\mathcal{C}_C(\lambda)$ est la couronne au sommet~$C$ du triangle rectangle
+$(\pi/2, B, \pi/2 - B)$. Pour ce triangle, $\cos 2A = -1$, donc
+$a_C(\lambda) = \frac12\bigl(\lambda + 1 + \sqrt{\lambda^2 + 1 - 2\lambda\cos 2B}\bigr)$
+et $c_C = \sin C = \cos B$. La fonction n'est différentiable en aucun point
+de la droite $A = \pi/2$, et le graphe y présente un pli
+(figure~\ref{fig:M-fold}). Le saut étant positif, aucun point du pli n'est un
+maximum local~: en un tel point, il faudrait
+$\partial_A^-\mathcal{M} \ge 0 \ge \partial_A^+\mathcal{M}$.
+
+Contrairement au cas circulaire, les deux dérivées ne sont pas toujours de
+signes opposés~: pour $\lambda = 2$, la dérivée à droite est négative ou
+nulle pour $B$ compris environ entre $73^\circ$ et $89{,}4^\circ$
+(numériquement), et le triangle rectangle n'est alors pas un minimum local de
+la restriction à la droite $B = \text{constante}$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_fold.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_M_fold.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_M\_fold.pdf} non encore générée.}}%
+}
+\caption{Restrictions de $\mathcal{M}(\cdot, 2)$ aux droites $B = B_0$ du domaine d'étude, pour $B_0 = \pi/12$, $\pi/6$, $\pi/4$, $\pi/3$, en fonction de~$A$. La droite verticale en pointillés est $A = \pi/2$, où chaque courbe présente un angle. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_fold.ipynb}{ouvrir dans Colab}.}
+\label{fig:M-fold}
+\end{figure}
+
+\paragraph{Continuité jusqu'au bord.}
+Les aires $E_A(\lambda)$ et $E_A(1)$ sont des fonctions continues des
+positions des sommets, y compris quand deux sommets sont confondus. Sur le
+bord du domaine d'étude, formé des triangles dégénérés, chaque couronne a une
+limite strictement positive (sous-section~2.4)~; $\mathcal{M}$ se prolonge
+donc par continuité au domaine d'étude fermé.
+
 
 \subsection{Sections particulières}
 
-\begin{inprogress}
-À rédiger.
-\end{inprogress}
+Les sections ci-dessous sont des restrictions de $\mathcal{M}(\cdot,\lambda)$,
+pour $\lambda > 1$ fixé, à des segments du domaine d'étude.
+
+\paragraph{Les triangles isocèles $B = C$.}
+Pour $A \in [\pi/3, \pi]$ et $B = C = (\pi - A)/2$, on a
+$\cos 2B = \cos 2C = -\cos A$. Au sommet~$A$, les deux distances valent
+$\sqrt{\lambda^2 + 2\lambda\cos A + 1}$, et
+$b_A(\lambda)^2 = \lambda^2 + 2\lambda\cos A + 1 - \sin^2 A = (\lambda + \cos A)^2$.
+Ainsi
+\[
+E_A(\lambda) = \pi\,(\lambda + \cos A)\sqrt{\lambda^2 + 2\lambda\cos A + 1},
+\qquad
+E_A(1) = 4\pi\cos^3\tfrac{A}{2} .
+\]
+Aux sommets $B$ et~$C$, les ellipses ont la même demi-distance focale
+$\sin B = \cos\frac{A}{2}$ et le même demi-grand axe
+\[
+a_B(\lambda) = \tfrac12\Bigl(\sqrt{\lambda^2 + 2\lambda\cos A + 1}
++ \sqrt{\lambda^2 + 1 - 2\lambda\cos 2A}\Bigr),
+\qquad a_B(1) = \cos\tfrac{A}{2} + \sin A ,
+\]
+donc la même aire
+$E_B(\lambda) = \pi a_B(\lambda)\sqrt{a_B(\lambda)^2 - \cos^2\frac{A}{2}}$.
+Comme $\lvert \sin 2B \rvert = \lvert \sin 2C \rvert = \sin A$,
+\[
+\mathcal{M}\Bigl(A, \tfrac{\pi - A}{2}\Bigr)
+= \frac{\lambda - 1}{2}\left(
+\frac{\sin A}{E_A(\lambda) - E_A(1)}
++ \frac{\sin A + \lvert \sin 2A \rvert}{E_B(\lambda) - E_B(1)}\right).
+\]
+Pour $A = \pi/3$, on retrouve la valeur du triangle équilatéral
+(sous-section~1.3), et pour $A \to \pi$ la valeur tend vers~$0$
+(paragraphe suivant). La figure~\ref{fig:M-isosceles} montre cette section
+pour plusieurs valeurs de~$\lambda$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_isosceles.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_M_isosceles.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_M\_isosceles.pdf} non encore générée.}}%
+}
+\caption{Section de $\lambda\,\mathcal{M}$ le long des triangles isocèles $B = C$, en fonction de $A \in [\pi/3, \pi]$, pour $\lambda = 1{,}5$, $2$, $5$ et~$20$. La droite verticale en pointillés est $A = \pi/2$. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_isosceles.ipynb}{ouvrir dans Colab}.}
+\label{fig:M-isosceles}
+\end{figure}
+
+\paragraph{Comportement au bord.}
+\begin{itemize}
+\item \emph{Sur le côté $B = 0$.} Les sommets $A$ et~$C$ sont alors
+confondus en un point~$P$, et $A + C = \pi$, avec $C \in \left]0, \pi/2\right]$
+dans le domaine d'étude. L'aire radiale au sommet~$A$ est nulle. Au
+sommet~$B$, l'ellipse de foyers $C$ et~$A$ est le disque de centre~$P$ dont le
+bord passe par~$B'$, de rayon $\sqrt{\lambda^2 + 1 - 2\lambda\cos 2C}$~; sa
+couronne vaut $\pi(\lambda - 1)(\lambda - 1 + 4\sin^2 C)$. Au sommet~$C$,
+l'ellipse de foyers $P$ et~$B$ passe par~$\lambda P$~; sa demi-distance focale
+est $\sin C$, son demi-grand axe
+$\alpha = \frac12\bigl(\lambda - 1 + \sqrt{\lambda^2 + 1 - 2\lambda\cos 2C}\bigr)$,
+et $K_C(1)$ est le segment~$[PB]$, d'aire nulle~; l'ellipse au sommet~$A$,
+de foyers $B$ et~$P$ et passant par~$\lambda P$, est la même, et sa couronne
+est strictement positive. Ainsi
+\[
+\mathcal{M} = \frac{\sin 2C}{2\pi\,(\lambda - 1 + 4\sin^2 C)}
++ \frac{(\lambda - 1)\sin 2C}{2\pi\,\alpha\sqrt{\alpha^2 - \sin^2 C}} .
+\]
+La valeur s'annule aux extrémités $C = 0$ et $C = \pi/2$ du côté.
+\item \emph{Sur le côté $C = 0$.} Le même calcul, avec $B$ à la place
+de~$C$, donne la même expression en fonction de $B \in \left]0, \pi/2\right]$.
+\item \emph{Au sommet $A = \pi$.} Les trois sommets sont confondus, et chaque
+ellipse est le disque de rayon $\lambda - 1$ centré en ce point~: chaque
+couronne tend vers $\pi(\lambda - 1)^2$. Avec $u = \pi - A$, la somme des
+aires radiales vaut $\frac12(\lambda - 1)\bigl(4u + O(u^3)\bigr)$, donc
+\[
+\mathcal{M} = \frac{2u}{\pi(\lambda - 1)} + o(u)
+\]
+dans toutes les directions.
+\end{itemize}
+La figure~\ref{fig:M-sides} montre la valeur sur le côté $B = 0$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_sides.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_M_sides.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_M\_sides.pdf} non encore générée.}}%
+}
+\caption{Valeur de $\lambda\,\mathcal{M}$ sur le côté $B = 0$ du domaine d'étude, en fonction de $C \in [0, \pi/2]$, pour $\lambda = 1{,}5$, $2$, $5$ et~$20$~; le côté $C = 0$ donne les mêmes courbes en fonction de~$B$. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_sides.ipynb}{ouvrir dans Colab}.}
+\label{fig:M-sides}
+\end{figure}
+
 
 \subsection{Points critiques et maxima locaux}
 
-\begin{inprogress}
-À rédiger.
-\end{inprogress}
+D'après la sous-section~2.3, $\mathcal{M}(\cdot,\lambda)$ est de
+classe~$C^\infty$ à l'intérieur du domaine d'étude, de part et d'autre du pli
+$A = \pi/2$, et le pli ne contient aucun maximum local.
+
+\paragraph{Le triangle équilatéral.}
+\begin{proposition}
+Pour tout $\lambda > 1$, le triangle équilatéral est un point critique de
+$\mathcal{M}(\cdot,\lambda)$, et la matrice hessienne de~$\mathcal{M}$
+en $(\pi/3, \pi/3)$, dans les coordonnées $(A,B)$, est de la forme
+\[
+\mu(\lambda)\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}.
+\]
+\end{proposition}
+
+\begin{proof}
+La permutation circulaire des noms des sommets s'écrit
+$\sigma(A,B) = (B, \pi - A - B)$ dans les coordonnées $(A,B)$~; elle fixe le
+point $E = (\pi/3, \pi/3)$, et $\mathcal{M} \circ \sigma = \mathcal{M}$
+(document~0). Le point~$E$ est un triangle aigu, où $\mathcal{M}$ est de
+classe~$C^\infty$. La matrice de $\sigma$ est
+$J = \begin{pmatrix} 0 & 1 \\ -1 & -1 \end{pmatrix}$. En dérivant
+$\mathcal{M} \circ \sigma = \mathcal{M}$ en~$E$, le gradient~$g$ vérifie
+$J^{\mathsf T} g = g$~; comme $J^{\mathsf T} - I$ a pour déterminant~$3$,
+$g = 0$. La hessienne $H = \begin{pmatrix} p & q \\ q & r \end{pmatrix}$
+vérifie $J^{\mathsf T} H J = H$, et
+$J^{\mathsf T} H J = \begin{pmatrix} r & r - q \\ r - q & p - 2q + r \end{pmatrix}$~;
+d'où $p = r = 2q$.
+\end{proof}
+
+La forme $\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ est définie positive~:
+le triangle équilatéral est un maximum local strict si $\mu(\lambda) < 0$.
+Le long des triangles isocèles $A = \pi/3 + 2s$, $B = C = \pi/3 - s$, la
+dérivée seconde en $s = 0$ vaut $6\mu(\lambda)$, ce qui donne $\mu(\lambda)$
+à partir de l'expression de la sous-section~2.4. Le calcul formel de cette
+dérivée donne une expression explicite mais longue en
+$\lambda$, $\sqrt{\lambda^2 + \lambda + 1}$ et $\sqrt3$, avec
+\[
+\lim_{\lambda \to 1^+} \mu(\lambda) = -\frac{107}{686\,\pi} \approx -0{,}0496,
+\qquad
+\lim_{\lambda \to +\infty} \lambda\,\mu(\lambda) = -\frac{\sqrt3}{\pi} .
+\]
+Évaluée en $2000$ valeurs de~$\lambda$ entre $1$ et~$10^6$ (avec $30$~chiffres
+significatifs), elle est toujours strictement négative~: par exemple
+$\mu(2) \approx -0{,}0666$.\editnote{Signe de $\mu(\lambda)$~: vérifié numériquement sur l'expression exacte, non démontré~; l'expression complète pourrait figurer en annexe.} Numériquement, le
+triangle équilatéral est donc un maximum local strict pour tout $\lambda > 1$.
+
+\paragraph{Les autres points critiques (étude numérique).}
+Une recherche des zéros du gradient, partant d'une grille de points du
+domaine d'étude hors du pli, pour $\lambda = 1{,}1$, $1{,}5$, $2$, $3$
+et~$10$, ne trouve que deux points critiques~: le triangle équilatéral et un
+triangle obtus $T^*(\lambda)$, tous deux maxima locaux stricts. Le
+triangle~$T^*(\lambda)$ n'est pas isocèle, et sa valeur est supérieure à
+celle du triangle équilatéral~:
+
+\begin{center}
+\begin{tabular}{cccc}
+$\lambda$ & $T^*(\lambda)$ & $\mathcal{M}\bigl(T^*(\lambda),\lambda\bigr)$ & $\mathcal{M}(T_{\mathrm{eq}},\lambda)$ \\
+\hline
+$1{,}1$ & $(167{,}19^\circ,\ 5{,}61^\circ,\ 7{,}20^\circ)$ & $0{,}6056$ & $0{,}1322$ \\
+$1{,}5$ & $(153{,}12^\circ,\ 13{,}76^\circ,\ 13{,}12^\circ)$ & $0{,}2861$ & $0{,}1174$ \\
+$2$ & $(145{,}11^\circ,\ 18{,}28^\circ,\ 16{,}61^\circ)$ & $0{,}1953$ & $0{,}1030$ \\
+$3$ & $(137{,}36^\circ,\ 22{,}36^\circ,\ 20{,}28^\circ)$ & $0{,}1260$ & $0{,}0825$ \\
+$5$ & $(130{,}92^\circ,\ 25{,}46^\circ,\ 23{,}63^\circ)$ & $0{,}0763$ & $0{,}0590$ \\
+$10$ & $(125{,}72^\circ,\ 27{,}75^\circ,\ 26{,}53^\circ)$ & $0{,}0392$ & $0{,}0344$ \\
+$100$ & $(120{,}60^\circ,\ 29{,}78^\circ,\ 29{,}62^\circ)$ & $0{,}00411$ & $0{,}00405$
+\end{tabular}
+\end{center}
+
+Le maximum de $\mathcal{M}(\cdot,\lambda)$ sur le domaine d'étude est donc
+atteint en~$T^*(\lambda)$, pour ces valeurs de~$\lambda$. Quand $\lambda$
+croît, $T^*(\lambda)$ s'approche de $(2\pi/3, \pi/6, \pi/6)$, l'un des deux
+maxima de la limite
+$\bigl(\lvert \sin 2A \rvert + \lvert \sin 2B \rvert + \lvert \sin 2C \rvert\bigr)/(2\pi)$
+de $\lambda\,\mathcal{M}$ (sous-section~2.2), l'autre étant le triangle
+équilatéral~; quand $\lambda$ tend vers~$1$, $T^*(\lambda)$ s'approche du
+sommet $A = \pi$ du domaine (figure~\ref{fig:M-maxima}).\editnote{Unicité des deux points critiques hors du pli~: seulement numérique, pour quelques valeurs de~$\lambda$.}
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_maxima.pdf}{%
+  \includegraphics[width=0.7\textwidth]{fig_M_maxima.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_M\_maxima.pdf} non encore générée.}}%
+}
+\caption{Position du maximum obtus $T^*(\lambda)$ dans le plan $(A,B)$, pour $\lambda$ entre $1{,}05$ et~$1000$, avec les valeurs $\lambda = 1{,}1$, $2$, $10$ et~$100$ marquées. Les points noirs sont le triangle équilatéral et le triangle $(2\pi/3, \pi/6)$~; la droite en tirets est le pli $A = \pi/2$, la droite pointillée celle des triangles isocèles $B = C$. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_maxima.ipynb}{ouvrir dans Colab}.}
+\label{fig:M-maxima}
+\end{figure}
+
 
 \subsection{Courbes de niveau}
 
-\begin{inprogress}
-À rédiger.
-\end{inprogress}
+Contrairement au cas circulaire, les courbes de niveau de
+$\mathcal{M}(\cdot,\lambda)$ dépendent de~$\lambda$ (sous-section~2.2), et
+nous n'en avons pas d'équation explicite. Elles sont tracées numériquement à
+la figure~\ref{fig:M-level-curves}, pour plusieurs valeurs de~$\lambda$. Comme
+$\mathcal{M}_{\mathrm{a}}$ n'est pas nulle (sous-section~2.1), elles ne sont
+pas symétriques par rapport à la droite des triangles isocèles $B = C$.
+
+\begin{figure}[H]
+\centering
+\IfFileExists{figures/fig_M_level_curves.pdf}{%
+  \includegraphics[width=\textwidth]{fig_M_level_curves.pdf}%
+}{%
+  \fbox{\parbox{0.6\textwidth}{\centering\small
+    Figure \texttt{fig\_M\_level\_curves.pdf} non encore générée.}}%
+}
+\caption{Courbes de niveau de $\lambda\,\mathcal{M}(\cdot,\lambda)$ sur le domaine d'étude, en coordonnées $(A,B)$, pour $\lambda = 1{,}5$, $2$ et~$5$ (de gauche à droite), calculées sur une grille. La droite en tirets est le pli $A = \pi/2$, la droite pointillée celle des triangles isocèles $B = C$~; les points noirs sont les deux maxima locaux. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/fig_M_level_curves.ipynb}{ouvrir dans Colab}.}
+\label{fig:M-level-curves}
+\end{figure}
 
 \printeditnotes
 
