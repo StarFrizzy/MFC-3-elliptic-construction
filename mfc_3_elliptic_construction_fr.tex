@@ -539,6 +539,54 @@ La figure~\ref{fig:M-sides} montre la valeur sur le côté $B = 0$.
 \label{fig:M-sides}
 \end{figure}
 
+\begin{qabox}{Où la surface change-t-elle de courbure~?}
+Suivons une droite issue du triangle équilatéral dans le plan $(A,B)$, et
+regardons comment $\mathcal{M}$ varie le long de cette droite, jusqu'au pli
+des triangles rectangles. Le plus souvent, la courbe obtenue est concave d'un
+bout à l'autre. Mais dans deux régions, elle devient convexe avant le pli, et
+présente donc un point d'inflexion~:
+\begin{itemize}
+\item \emph{près des deux extrémités du pli}, une région étroite, présente
+pour toute valeur de~$\lambda$~; quand $\lambda$ tend vers~$1$, le point
+d'inflexion de la section isocèle tend vers le triangle isocèle d'angle au
+sommet $\alpha^*\approx4{,}1717^\circ$~;
+\item \emph{au milieu du pli}, pour $\lambda$ inférieur à environ~$1{,}3245$,
+une «~langue~» collée au pli, qui apparaît en un point du pli, vers
+$(90^\circ, 50{,}7^\circ)$, et grandit quand $\lambda$ diminue.
+\end{itemize}
+La figure~\ref{fig:M-inflection-caricature} exagère volontairement les pentes
+pour rendre ces changements de courbure visibles~: elle conserve seulement le
+sens de variation et le signe de la courbure le long de chaque droite, et ses
+hauteurs sont fausses.
+
+\emph{Ce qui est démontré.} Dans la limite $\lambda \to 1$, le nombre
+$\sin\frac{\alpha^*}{2}$ est l'unique racine dans
+$[0{,}0363968~;~0{,}0363970]$ d'un polynôme irréductible de degré~$32$ à
+coefficients entiers. La preuve combine une évaluation en arithmétique
+d'intervalles, qui encadre la dérivée seconde aux deux bornes, et un comptage
+exact des racines par suites de Sturm. Le groupe de Galois de ce polynôme
+contient le groupe alterné~$A_{32}$ (réduction modulo~$47$ et théorème de
+Jordan)~: $\alpha^*$ ne s'exprime pas par radicaux, et n'est pas un multiple
+rationnel de~$\pi$.
+
+\emph{Ce qui est numérique.} La position des points d'inflexion pour
+$\lambda > 1$, obtenue par recherche des zéros de la dérivée seconde~;
+l'apparition de la langue vers $\lambda \approx 1{,}3245$, calculée sur une
+grille~; le fait que les deux régions restent séparées pour toutes les valeurs
+de~$\lambda$ testées.\editnote{Unicité du point d'inflexion sur toute la section isocèle $\left]0,\pi/3\right]$ quand $\lambda \to 1$~: seulement numérique (balayage)~; démontrable par la même méthode (Sturm sur tout l'intervalle).}
+
+\begin{center}
+\IfFileExists{figures/questions/fig_M_inflection_caricature.pdf}{%
+  \includegraphics[width=0.85\linewidth]{questions/fig_M_inflection_caricature.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_M\_inflection\_caricature.pdf} non encore générée.}}%
+}
+\captionof{figure}{Caricature de $\lambda\,\mathcal{M}$ pour $\lambda = 1{,}1$, sur les triangles aigus de quatre chambres de Weyl (au plancher)~: les pentes sont déformées, mais le sens de variation et le signe de la courbure le long des droites issues du triangle équilatéral sont conservés. En orange, les zones convexes le long de ces droites~; en bleu, les zones concaves~; les points rouges sont les points d'inflexion. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/questions/fig_M_inflection_caricature.ipynb}{ouvrir dans Colab}.}
+\label{fig:M-inflection-caricature}
+\end{center}
+\end{qabox}
+
 
 \subsection{Points critiques et maxima locaux}
 

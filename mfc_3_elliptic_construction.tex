@@ -538,6 +538,53 @@ Figure~\ref{fig:M-sides} shows the value on the side $B = 0$.
 \label{fig:M-sides}
 \end{figure}
 
+\begin{qabox}{Where does the surface change curvature?}
+Follow a line from the equilateral triangle in the plane $(A,B)$, and look at
+how $\mathcal{M}$ varies along this line, up to the fold of right triangles.
+Most of the time, the resulting curve is concave from end to end. But in two
+regions it becomes convex before the fold, and therefore has an inflection
+point:
+\begin{itemize}
+\item \emph{near both ends of the fold}, a narrow region, present for every
+value of~$\lambda$; as $\lambda$ tends to~$1$, the inflection point of the
+isosceles section tends to the isosceles triangle with apex angle
+$\alpha^*\approx4.1717^\circ$;
+\item \emph{in the middle of the fold}, for $\lambda$ below about~$1.3245$, a
+``tongue'' attached to the fold, which appears at a point of the fold, near
+$(90^\circ, 50.7^\circ)$, and grows as $\lambda$ decreases.
+\end{itemize}
+Figure~\ref{fig:M-inflection-caricature} deliberately exaggerates the slopes to
+make these changes of curvature visible: it keeps only the direction of
+variation and the sign of the curvature along each line, and its heights are
+wrong.
+
+\emph{What is proved.} In the limit $\lambda \to 1$, the number
+$\sin\frac{\alpha^*}{2}$ is the unique root in $[0.0363968, 0.0363970]$ of an
+irreducible polynomial of degree~$32$ with integer coefficients. The proof
+combines an evaluation in interval arithmetic, which encloses the second
+derivative at both endpoints, and an exact count of the roots by Sturm
+sequences. The Galois group of this polynomial contains the alternating
+group~$A_{32}$ (reduction modulo~$47$ and Jordan's theorem): $\alpha^*$ cannot be
+expressed by radicals, and is not a rational multiple of~$\pi$.
+
+\emph{What is numerical.} The position of the inflection points for
+$\lambda > 1$, obtained by searching for the zeros of the second derivative;
+the appearance of the tongue near $\lambda \approx 1.3245$, computed on a grid;
+the fact that the two regions remain separate for all the values of~$\lambda$
+tested.\editnote{Uniqueness of the inflection point on the whole isosceles section $\left]0,\pi/3\right]$ as $\lambda \to 1$: only numerical (scan); provable by the same method (Sturm on the whole interval).}
+
+\begin{center}
+\IfFileExists{figures/questions/fig_M_inflection_caricature.pdf}{%
+  \includegraphics[width=0.85\linewidth]{questions/fig_M_inflection_caricature.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_M\_inflection\_caricature.pdf} not yet generated.}}%
+}
+\captionof{figure}{Caricature of $\lambda\,\mathcal{M}$ for $\lambda = 1.1$, on the acute triangles of four Weyl chambers (on the floor): the slopes are distorted, but the direction of variation and the sign of the curvature along the lines from the equilateral triangle are kept. In orange, the convex zones along these lines; in blue, the concave zones; the red dots are the inflection points. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/questions/fig_M_inflection_caricature.ipynb}{open in Colab}.}
+\label{fig:M-inflection-caricature}
+\end{center}
+\end{qabox}
+
 
 \subsection{Critical points and local maxima}
 
