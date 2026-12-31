@@ -553,10 +553,12 @@ $\alpha^*\approx4.1717^\circ$;
 ``tongue'' attached to the fold, which appears at a point of the fold, near
 $(90^\circ, 50.7^\circ)$, and grows as $\lambda$ decreases.
 \end{itemize}
-Figure~\ref{fig:M-inflection-caricature} deliberately exaggerates the slopes to
-make these changes of curvature visible: it keeps only the direction of
-variation and the sign of the curvature along each line, and its heights are
-wrong.
+Figures~\ref{fig:M-inflection-caricature-acute},
+\ref{fig:M-inflection-caricature-obtuse} and~\ref{fig:M-inflection-caricature}
+(acute triangles, obtuse triangles, whole domain) deliberately exaggerate the
+slopes to make these changes of curvature visible: they keep only the direction
+of variation and the sign of the curvature along each line, and their heights
+are wrong.
 
 \emph{What is proved.} In the limit $\lambda \to 1$, the number
 $\sin\frac{\alpha^*}{2}$ is the unique root in $[0.0363968, 0.0363970]$ of an
@@ -574,13 +576,35 @@ the fact that the two regions remain separate for all the values of~$\lambda$
 tested.\editnote{Uniqueness of the inflection point on the whole isosceles section $\left]0,\pi/3\right]$ as $\lambda \to 1$: only numerical (scan); provable by the same method (Sturm on the whole interval).}
 
 \begin{center}
+\IfFileExists{figures/questions/fig_M_inflection_caricature_acute.pdf}{%
+  \includegraphics[width=0.85\linewidth]{questions/fig_M_inflection_caricature_acute.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_M\_inflection\_caricature\_acute.pdf} not yet generated.}}%
+}
+\captionof{figure}{Caricature of $\lambda\,\mathcal{M}$ for $\lambda = 1.1$, on the acute triangles (the six half Weyl chambers inside the fold are coloured on the floor): the slopes are distorted, but the direction of variation and the sign of the curvature along the lines from the equilateral triangle are kept. In orange, the convex zones along these lines; in blue, the concave zones; the brown lines are the lines of inflection points, and the dark red line is the fold of right triangles. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/questions/fig_M_inflection_caricature_acute.ipynb}{open in Colab}.}
+\label{fig:M-inflection-caricature-acute}
+\end{center}
+
+\begin{center}
+\IfFileExists{figures/questions/fig_M_inflection_caricature_obtuse.pdf}{%
+  \includegraphics[width=0.85\linewidth]{questions/fig_M_inflection_caricature_obtuse.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_M\_inflection\_caricature\_obtuse.pdf} not yet generated.}}%
+}
+\captionof{figure}{Caricature of $\lambda\,\mathcal{M}$ for $\lambda = 1.1$, on the obtuse triangles with the obtuse angle at~$A$ (chambers $A \ge C \ge B$ and $A \ge B \ge C$, which give every obtuse triangle up to circular permutation): the slopes are distorted, but the direction of variation and the sign of the curvature along the lines from the equilateral triangle are kept. In orange, the convex zones along these lines; in blue, the concave zones; the brown lines are the lines of inflection points, and the dark red line is the fold of right triangles. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/questions/fig_M_inflection_caricature_obtuse.ipynb}{open in Colab}.}
+\label{fig:M-inflection-caricature-obtuse}
+\end{center}
+
+\begin{center}
 \IfFileExists{figures/questions/fig_M_inflection_caricature.pdf}{%
   \includegraphics[width=0.85\linewidth]{questions/fig_M_inflection_caricature.pdf}%
 }{%
   \fbox{\parbox{0.6\linewidth}{\centering\small
     Figure \texttt{fig\_M\_inflection\_caricature.pdf} not yet generated.}}%
 }
-\captionof{figure}{Caricature of $\lambda\,\mathcal{M}$ for $\lambda = 1.1$, on the whole domain~$\mathcal{D}$ (the six Weyl chambers are coloured on the floor, acute and obtuse triangles): the slopes are distorted, but the direction of variation and the sign of the curvature along the lines from the equilateral triangle are kept. In orange, the convex zones along these lines; in blue, the concave zones; the red dots are the inflection points, and the dark red line is the fold of right triangles. Notebook: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/questions/fig_M_inflection_caricature.ipynb}{open in Colab}.}
+\captionof{figure}{Caricature of $\lambda\,\mathcal{M}$ for $\lambda = 1.1$, on the whole domain~$\mathcal{D}$ (the six Weyl chambers are coloured on the floor, acute and obtuse triangles): the slopes are distorted, but the direction of variation and the sign of the curvature along the lines from the equilateral triangle are kept. In orange, the convex zones along these lines; in blue, the concave zones; the brown lines are the lines of inflection points, and the dark red line is the fold of right triangles. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/questions/fig_M_inflection_caricature.ipynb}{open in Colab}.}
 \label{fig:M-inflection-caricature}
 \end{center}
 \end{qabox}

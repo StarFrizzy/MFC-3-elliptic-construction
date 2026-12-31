@@ -554,10 +554,12 @@ sommet $\alpha^*\approx4{,}1717^\circ$~;
 une «~langue~» collée au pli, qui apparaît en un point du pli, vers
 $(90^\circ, 50{,}7^\circ)$, et grandit quand $\lambda$ diminue.
 \end{itemize}
-La figure~\ref{fig:M-inflection-caricature} exagère volontairement les pentes
-pour rendre ces changements de courbure visibles~: elle conserve seulement le
-sens de variation et le signe de la courbure le long de chaque droite, et ses
-hauteurs sont fausses.
+Les figures~\ref{fig:M-inflection-caricature-acute},
+\ref{fig:M-inflection-caricature-obtuse} et~\ref{fig:M-inflection-caricature}
+(triangles aigus, triangles obtus, tout le domaine) exagèrent volontairement les
+pentes pour rendre ces changements de courbure visibles~: elles conservent
+seulement le sens de variation et le signe de la courbure le long de chaque
+droite, et leurs hauteurs sont fausses.
 
 \emph{Ce qui est démontré.} Dans la limite $\lambda \to 1$, le nombre
 $\sin\frac{\alpha^*}{2}$ est l'unique racine dans
@@ -576,13 +578,35 @@ grille~; le fait que les deux régions restent séparées pour toutes les valeur
 de~$\lambda$ testées.\editnote{Unicité du point d'inflexion sur toute la section isocèle $\left]0,\pi/3\right]$ quand $\lambda \to 1$~: seulement numérique (balayage)~; démontrable par la même méthode (Sturm sur tout l'intervalle).}
 
 \begin{center}
+\IfFileExists{figures/questions/fig_M_inflection_caricature_acute.pdf}{%
+  \includegraphics[width=0.85\linewidth]{questions/fig_M_inflection_caricature_acute.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_M\_inflection\_caricature\_acute.pdf} non encore générée.}}%
+}
+\captionof{figure}{Caricature de $\lambda\,\mathcal{M}$ pour $\lambda = 1{,}1$, sur les triangles aigus (les six demi-chambres de Weyl intérieures au pli sont colorées au plancher)~: les pentes sont déformées, mais le sens de variation et le signe de la courbure le long des droites issues du triangle équilatéral sont conservés. En orange, les zones convexes le long de ces droites~; en bleu, les zones concaves~; les lignes marron sont les lignes de points d'inflexion, et la ligne rouge foncé est le pli des triangles rectangles. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/questions/fig_M_inflection_caricature_acute.ipynb}{ouvrir dans Colab}.}
+\label{fig:M-inflection-caricature-acute}
+\end{center}
+
+\begin{center}
+\IfFileExists{figures/questions/fig_M_inflection_caricature_obtuse.pdf}{%
+  \includegraphics[width=0.85\linewidth]{questions/fig_M_inflection_caricature_obtuse.pdf}%
+}{%
+  \fbox{\parbox{0.6\linewidth}{\centering\small
+    Figure \texttt{fig\_M\_inflection\_caricature\_obtuse.pdf} non encore générée.}}%
+}
+\captionof{figure}{Caricature de $\lambda\,\mathcal{M}$ pour $\lambda = 1{,}1$, sur les triangles obtus d'angle obtus en~$A$ (chambres $A \ge C \ge B$ et $A \ge B \ge C$, qui donnent tous les triangles obtus à une permutation circulaire près)~: les pentes sont déformées, mais le sens de variation et le signe de la courbure le long des droites issues du triangle équilatéral sont conservés. En orange, les zones convexes le long de ces droites~; en bleu, les zones concaves~; les lignes marron sont les lignes de points d'inflexion, et la ligne rouge foncé est le pli des triangles rectangles. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/questions/fig_M_inflection_caricature_obtuse.ipynb}{ouvrir dans Colab}.}
+\label{fig:M-inflection-caricature-obtuse}
+\end{center}
+
+\begin{center}
 \IfFileExists{figures/questions/fig_M_inflection_caricature.pdf}{%
   \includegraphics[width=0.85\linewidth]{questions/fig_M_inflection_caricature.pdf}%
 }{%
   \fbox{\parbox{0.6\linewidth}{\centering\small
     Figure \texttt{fig\_M\_inflection\_caricature.pdf} non encore générée.}}%
 }
-\captionof{figure}{Caricature de $\lambda\,\mathcal{M}$ pour $\lambda = 1{,}1$, sur tout le domaine~$\mathcal{D}$ (les six chambres de Weyl sont colorées au plancher, triangles aigus et obtus)~: les pentes sont déformées, mais le sens de variation et le signe de la courbure le long des droites issues du triangle équilatéral sont conservés. En orange, les zones convexes le long de ces droites~; en bleu, les zones concaves~; les points rouges sont les points d'inflexion, et la ligne rouge foncé est le pli des triangles rectangles. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/questions/fig_M_inflection_caricature.ipynb}{ouvrir dans Colab}.}
+\captionof{figure}{Caricature de $\lambda\,\mathcal{M}$ pour $\lambda = 1{,}1$, sur tout le domaine~$\mathcal{D}$ (les six chambres de Weyl sont colorées au plancher, triangles aigus et obtus)~: les pentes sont déformées, mais le sens de variation et le signe de la courbure le long des droites issues du triangle équilatéral sont conservés. En orange, les zones convexes le long de ces droites~; en bleu, les zones concaves~; les lignes marron sont les lignes de points d'inflexion, et la ligne rouge foncé est le pli des triangles rectangles. Notebook~: \href{https://colab.research.google.com/github/StarFrizzy/MFC-docfigures/blob/main/3-elliptic-construction/notebooks/questions/fig_M_inflection_caricature.ipynb}{ouvrir dans Colab}.}
 \label{fig:M-inflection-caricature}
 \end{center}
 \end{qabox}
